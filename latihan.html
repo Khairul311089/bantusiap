@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rencana latihan bersama mentor · BantuSiap</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="latihan.css">
+  <script defer src="latihan.js"></script>
+</head>
+<body>
+  <main class="workshop">
+    <a href="./">← Beranda BantuSiap</a>
+    <h1 id="heading">Rencana latihanmu</h1>
+    <p id="intro">Pilih satu keterampilan yang ingin kamu latih. Setelah mengisi rencana, kirim tautannya ke mentor yang kamu kenal.</p>
+    <noscript>Aktifkan JavaScript untuk membuat tautan rencana latihan.</noscript>
+    <section id="summary" hidden><h2>Target peserta</h2><p id="target"></p><h2>Titik awal</h2><p id="baseline"></p></section>
+    <form id="learner">
+      <label for="goal">Apa yang ingin kamu kuasai?</label>
+      <textarea id="goal" required maxlength="240" placeholder="Saya ingin bisa mengajarkan pecahan kepada siswa SMP."></textarea>
+      <label for="start">Apa yang sudah kamu coba?</label>
+      <textarea id="start" required maxlength="360" placeholder="Saya paham materinya, tapi masih bingung menjelaskan mengapa penyebut harus disamakan."></textarea>
+      <button>Buat tautan untuk mentor</button>
+    </form>
+    <form id="mentor" hidden>
+      <label for="advice">Latihan apa yang bisa dicoba peserta?</label>
+      <textarea id="advice" required maxlength="480" placeholder="Coba jelaskan ½ + ¼ memakai gambar kertas lipat selama lima menit. Minta pendengar menjelaskan kembali alasannya."></textarea>
+      <button>Buat balasan untuk peserta</button>
+    </form>
+    <section id="feedback" hidden><h2>Arahan mentor</h2><p id="answer"></p></section>
+    <section id="share" hidden>
+      <label id="destination" for="url">Tautan untuk dibagikan</label>
+      <input type="text" id="url" readonly>
+      <button id="copy" type="button">Salin tautan</button>
+      <span id="status" role="status"></span>
+    </section>
+    <p class="note">Siapa pun yang menerima tautan bisa membaca isinya. Cukup tulis materi latihan tanpa nomor telepon atau data pribadi.</p>
+    <a href="latihan.html" id="fresh" hidden>Buat rencana baru</a>
+  </main>
+</body>
+</html>
