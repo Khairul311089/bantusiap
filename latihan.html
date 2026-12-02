@@ -11,23 +11,23 @@
 <body>
   <main class="workshop">
     <a href="./">← Beranda BantuSiap</a>
-    <h1 id="heading">Rencana latihanmu</h1>
-    <p id="intro">Pilih satu keterampilan yang ingin kamu latih. Setelah mengisi rencana, kirim tautannya ke mentor yang kamu kenal.</p>
+    <h1 id="heading">Rencana latihan Anda</h1>
+    <p id="intro">Pikirkan satu bantuan yang ingin Anda berikan. Apa yang perlu Anda latih agar lebih siap? Isi dua kolom berikut, lalu kirim tautannya kepada orang yang Anda pilih sebagai pendamping.</p>
     <noscript>Aktifkan JavaScript untuk membuat tautan rencana latihan.</noscript>
     <section id="summary" hidden><h2>Target peserta</h2><p id="target"></p><h2>Titik awal</h2><p id="baseline"></p></section>
     <form id="learner">
-      <label for="goal">Apa yang ingin kamu kuasai?</label>
+      <label for="goal">Apa yang ingin Anda kuasai?</label>
       <textarea id="goal" required maxlength="240" placeholder="Saya ingin bisa mengajarkan pecahan kepada siswa SMP."></textarea>
-      <label for="start">Apa yang sudah kamu coba?</label>
+      <label for="start">Sejauh ini, apa yang sudah Anda coba?</label>
       <textarea id="start" required maxlength="360" placeholder="Saya paham materinya, tapi masih bingung menjelaskan mengapa penyebut harus disamakan."></textarea>
-      <button>Buat tautan untuk mentor</button>
+      <button>Buat tautan untuk pendamping</button>
     </form>
     <form id="mentor" hidden>
       <label for="advice">Latihan apa yang bisa dicoba peserta?</label>
       <textarea id="advice" required maxlength="480" placeholder="Coba jelaskan ½ + ¼ memakai gambar kertas lipat selama lima menit. Minta pendengar menjelaskan kembali alasannya."></textarea>
       <button>Buat balasan untuk peserta</button>
     </form>
-    <section id="feedback" hidden><h2>Arahan mentor</h2><p id="answer"></p></section>
+    <section id="feedback" hidden><h2>Saran latihan</h2><p id="answer"></p></section>
     <section id="share" hidden>
       <label id="destination" for="url">Tautan untuk dibagikan</label>
       <input type="text" id="url" readonly>

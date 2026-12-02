@@ -38,8 +38,8 @@ if (location.hash) {
     byId("summary").hidden = false;
     byId("target").textContent = goal;
     byId("baseline").textContent = start;
-    byId("heading").textContent = advice ? "Latihan dari mentormu" : "Undangan untuk mentor";
-    byId("intro").textContent = advice ? "Gunakan arahan ini untuk mencoba latihan pertamamu." : "Baca target peserta, lalu tulis satu latihan yang sesuai dengan titik awalnya.";
+    byId("heading").textContent = advice ? "Latihan dari pendamping Anda" : "Anda diundang untuk mendampingi";
+    byId("intro").textContent = advice ? "Baca saran pendamping di bawah ini. Silakan mencobanya saat Anda siap." : "Peserta ingin belajar dari pengalaman Anda. Setelah membaca rencananya, sarankan satu latihan yang dapat ia coba sendiri.";
     byId("mentor").hidden = advice !== null;
     byId("feedback").hidden = advice === null;
     byId("answer").textContent = advice ?? "";
@@ -60,7 +60,7 @@ byId("learner").addEventListener("submit", (event) => {
   event.preventDefault();
   const goal = readInput("goal");
   const start = readInput("start");
-  if (goal && start) showLink({ goal, start }, "Kirim tautan ini ke mentor pilihanmu");
+  if (goal && start) showLink({ goal, start }, "Salin tautan ini, lalu kirim kepada pendamping Anda");
 });
 
 byId("mentor").addEventListener("submit", (event) => {
