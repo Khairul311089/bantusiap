@@ -1,6 +1,6 @@
-*
-!index.html
-!styles.css
-!latihan.html
-!latihan.css
-!latihan.js
+node_modules
+.next
+.env*
+.git
+tests
+*.tsbuildinfo

@@ -1,0 +1,122 @@
+/* Task-focused account and management sections, shared across screen sizes. */
+[hidden] {
+  display: none !important;
+}
+.view-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+}
+.view-tabs button {
+  min-height: 44px;
+  font-size: var(--text-small);
+  background: #fff;
+  border: 1px solid #dce5df;
+}
+.view-tabs button[aria-pressed='true'] {
+  color: #fff;
+  background: #075737;
+  border-color: #075737;
+}
+.view-tabs button:focus-visible,
+.admin-record-detail summary:focus-visible {
+  outline: 3px solid #9ecb49;
+  outline-offset: 3px;
+}
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.admin-toolbar .view-tabs,
+.admin-toolbar p {
+  margin: 0;
+}
+.admin-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.admin-records {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+  align-items: start;
+}
+.admin-records[data-view='cards'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.admin-records > :is(h2, .muted) {
+  grid-column: 1 / -1;
+}
+.admin-records > :is(.panel, .participation-item) {
+  margin: 0;
+  min-width: 0;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+.admin-records .person-with-avatar {
+  min-width: 0;
+  font-size: var(--text-card);
+}
+.admin-records .person-with-avatar img {
+  flex-shrink: 0;
+}
+.admin-record-detail {
+  border-top: 1px solid #e2e9e4;
+  margin-top: 12px;
+  padding-top: 4px;
+}
+.admin-record-detail > summary,
+.profile-photo-details > summary,
+.profile-extra > summary {
+  padding: 12px 0;
+  min-height: 44px;
+  cursor: pointer;
+  color: #075737;
+  font-weight: 600;
+}
+.profile-extra { margin-bottom: 16px; }
+.profile-extra[open] > summary { margin-bottom: 12px; }
+.admin-record-detail[open] > summary {
+  margin-bottom: 8px;
+}
+.verification-overview h2 {
+  font-size: var(--text-lead);
+}
+.profile-photo-details .panel {
+  box-shadow: none;
+  border: 0;
+  padding: 12px 0 0;
+  margin: 0;
+}
+.participation-panel .admin-records :is(input, textarea, select) {
+  max-width: 100%;
+}
+@media (max-width: 700px) {
+  .admin-filters,
+  .admin-records[data-view='cards'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-records > :is(.panel, .participation-item) {
+    padding: 16px;
+  }
+  .view-tabs {
+    gap: 6px;
+  }
+  .view-tabs button {
+    flex: 1 1 auto;
+    padding: 10px 12px;
+  }
+  .admin-toolbar .view-tabs {
+    width: 100%;
+  }
+  .participation-panel .admin-records .row {
+    flex-wrap: wrap;
+  }
+}

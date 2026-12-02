@@ -1,60 +1,29 @@
 <!doctype html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Berlatihlah bersama orang yang Anda percaya agar lebih siap membantu orang lain. BantuSiap terbuka bagi semua usia." />
-    <title>BantuSiap — Siap saling membantu</title>
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="BantuSiap beranda">
-        <span class="brand-mark">✦</span>
-        <span>Bantu<span>Siap</span></span>
-      </a>
-      <nav aria-label="Navigasi utama">
-        <a href="#ekosistem">Ekosistem</a>
-        <a class="nav-cta" href="https://bantudekat.vercel.app/">Buka BantuDekat ↗</a>
-      </nav>
-    </header>
-
-    <main id="top">
-      <section class="hero section-wrap">
-        <div class="hero-copy">
-          <p class="eyebrow">BantuSiap · Uji coba</p>
-          <h1>Ingin membantu, perlu <em>berlatih dulu?</em></h1>
-          <p class="hero-text">Kadang tetangga membutuhkan bantuan dan kita masih ragu cara membantunya. Di BantuSiap, Anda bisa memilih satu hal untuk dilatih, lalu meminta arahan dari orang yang Anda percaya.</p>
-          <div class="hero-actions" id="mulai">
-            <a class="button button-primary" href="latihan.html">Mulai rencana latihan <span>→</span></a>
-            <a class="button button-quiet" href="#ekosistem">Lihat ekosistem</a>
-          </div>
-          <p class="hero-text">Misalnya, seorang lulusan baru ingin mengajar matematika. Ia bisa berlatih menjelaskan pecahan dengan bimbingan tetangganya, seorang pensiunan guru. Di usia berapa pun, setiap orang boleh belajar maupun mendampingi.</p>
-        </div>
-        <div class="hero-art" aria-label="Ilustrasi tangan yang saling membantu" role="img">
-          <div class="sun"></div>
-          <div class="orb orb-one"></div>
-          <div class="orb orb-two"></div>
-          <div class="hand hand-back"></div>
-          <div class="hand hand-front"></div>
-          <div class="spark spark-one">✦</div>
-          <div class="spark spark-two">✦</div>
-        </div>
-      </section>
-
-      <section class="ecosystem section-wrap" id="ekosistem">
-        <div class="ecosystem-card">
-          <div><h2>Ekosistem saling membantu</h2><p>CV Simpun Project Academy mengembangkan ekosistem ini dari Banda Aceh.</p></div>
-          <div class="ecosystem-links">
-            <a href="latihan.html"><span>BantuSiap</span><small>Susun latihan bersama pendamping pilihan Anda</small><b>→</b></a>
-            <a href="https://bantudekat.vercel.app/" target="_blank" rel="noreferrer"><span>BantuDekat</span><small>Temukan bantuan dan peluang penghasilan</small><b>↗</b></a>
-            <div class="coming-soon"><span>BantuTumbuh</span><small>Dalam perencanaan</small><b>—</b></div>
-            <div class="coming-soon"><span>BantuWarga</span><small>Dalam perencanaan</small><b>—</b></div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer section-wrap"><span>© 2026 CV Simpun Project Academy</span><span>BantuSiap · Banda Aceh</span></footer>
-  </body>
-</html>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Rencanakan latihan, undang mentor, dan tinjau kemajuan Anda bersama BantuSiap.">
+  <title>BantuSiap · Ruang pendampingan</title>
+  <link rel="stylesheet" href="/ruang.css"><script defer src="/beranda.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap topline"><a class="brand" href="/"><i aria-hidden="true">bs</i>BantuSiap</a><nav><a href="#pilihan">Pilihan latihan</a><a href="#riwayat">Riwayat saya</a></nav></div></header>
+<main class="wrap">
+  <section class="cover">
+    <div><p class="kicker">Ruang pendampingan</p><h1>Berlatih hari ini,<br>siap membantu.</h1>
+    <p>Pilih keterampilan yang ingin Anda kuasai. Ajak seseorang yang berpengalaman untuk mendampingi, lalu tinjau hasil latihan bersama.</p>
+    <a class="primary" href="/latihan.html">Buat rencana latihan →</a></div>
+    <img src="/brand/hero-student-v2.webp" alt="Dua orang belajar menggunakan komputer bersama" width="600" height="375">
+  </section>
+  <section id="pilihan"><div class="section-head"><div><p class="kicker">Mulai dari kebutuhan Anda</p><h2>Pilih latihan pertama</h2></div>
+  <label>Cari latihan <input id="search" type="search" placeholder="Misalnya, matematika"></label></div>
+  <div class="cards" id="choices">
+    <a href="/latihan.html?tema=tentor" class="card"><small>Pendidikan</small><h3>Menjadi tentor matematika</h3><p>Berlatih menjelaskan pecahan dan memeriksa pemahaman siswa.</p><b>Gunakan rencana →</b></a>
+    <a href="/latihan.html?tema=digital" class="card"><small>Literasi digital</small><h3>Mendampingi pengguna ponsel</h3><p>Berlatih memandu panggilan video dengan petunjuk yang mudah diikuti.</p><b>Gunakan rencana →</b></a>
+    <a href="/latihan.html?tema=usaha" class="card"><small>Usaha sehari-hari</small><h3>Melayani pesanan pertama</h3><p>Belajar mencatat pesanan, menghitung total, dan mengonfirmasi kembali.</p><b>Gunakan rencana →</b></a>
+  </div><p hidden id="empty" role="status">Judul belum ditemukan. Anda juga bisa <a href="/latihan.html">membuat rencana sendiri</a>.</p></section>
+  <section class="split" id="riwayat"><div><p class="kicker">Perangkat ini</p><h2>Riwayat saya</h2><p>Rencana yang Anda pilih untuk disimpan akan muncul di sini.</p></div><div id="saved"><p>Belum ada latihan tersimpan.</p></div></section>
+  <section class="split"><div><p class="kicker">Untuk pendamping</p><h2>Menerima undangan?</h2></div><p>Buka tautan yang dikirim peserta. Baca targetnya, usulkan latihan dan waktu, lalu kirim balasannya. Setelah peserta mencoba latihan, Anda dapat memberi masukan atau mengajak berlatih kembali.</p></section>
+</main>
+<footer class="wrap"><strong>CV Simpun Project Academy · Banda Aceh</strong><p>BantuSiap → <a href="https://bantudekat.vercel.app/">BantuDekat</a> → BantuTumbuh → BantuWarga</p></footer>
+</body></html>

@@ -1,41 +1,12 @@
 <!doctype html>
-<html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rencana latihan bersama mentor · BantuSiap</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="latihan.css">
-  <script defer src="latihan.js"></script>
-</head>
-<body>
-  <main class="workshop">
-    <a href="./">← Beranda BantuSiap</a>
-    <h1 id="heading">Rencana latihan Anda</h1>
-    <p id="intro">Pikirkan satu bantuan yang ingin Anda berikan. Apa yang perlu Anda latih agar lebih siap? Isi dua kolom berikut, lalu kirim tautannya kepada orang yang Anda pilih sebagai pendamping.</p>
-    <noscript>Aktifkan JavaScript untuk membuat tautan rencana latihan.</noscript>
-    <section id="summary" hidden><h2>Target peserta</h2><p id="target"></p><h2>Titik awal</h2><p id="baseline"></p></section>
-    <form id="learner">
-      <label for="goal">Apa yang ingin Anda kuasai?</label>
-      <textarea id="goal" required maxlength="240" placeholder="Saya ingin bisa mengajarkan pecahan kepada siswa SMP."></textarea>
-      <label for="start">Sejauh ini, apa yang sudah Anda coba?</label>
-      <textarea id="start" required maxlength="360" placeholder="Saya paham materinya, tapi masih bingung menjelaskan mengapa penyebut harus disamakan."></textarea>
-      <button>Buat tautan untuk pendamping</button>
-    </form>
-    <form id="mentor" hidden>
-      <label for="advice">Latihan apa yang bisa dicoba peserta?</label>
-      <textarea id="advice" required maxlength="480" placeholder="Coba jelaskan ½ + ¼ memakai gambar kertas lipat selama lima menit. Minta pendengar menjelaskan kembali alasannya."></textarea>
-      <button>Buat balasan untuk peserta</button>
-    </form>
-    <section id="feedback" hidden><h2>Saran latihan</h2><p id="answer"></p></section>
-    <section id="share" hidden>
-      <label id="destination" for="url">Tautan untuk dibagikan</label>
-      <input type="text" id="url" readonly>
-      <button id="copy" type="button">Salin tautan</button>
-      <span id="status" role="status"></span>
-    </section>
-    <p class="note">Siapa pun yang menerima tautan bisa membaca isinya. Cukup tulis materi latihan tanpa nomor telepon atau data pribadi.</p>
-    <a href="latihan.html" id="fresh" hidden>Buat rencana baru</a>
-  </main>
-</body>
-</html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruang latihan · BantuSiap</title><link rel="stylesheet" href="/ruang.css"><script defer src="/latihan.js"></script></head>
+<body><header class="mast"><div class="wrap topline"><a class="brand" href="/"><i aria-hidden="true">bs</i>BantuSiap</a><a href="/#riwayat">Riwayat saya</a></div></header>
+<main class="desk"><aside><a href="/">← Beranda</a><h2>Alur pendampingan</h2><ol id="steps"><li>Target peserta</li><li>Usulan mentor</li><li>Kesepakatan</li><li>Hasil praktik</li><li>Umpan balik</li></ol></aside>
+<article><p class="kicker" id="phase">Ruang latihan</p><h1 id="heading">Buat rencana latihan</h1><p id="intro"></p>
+<noscript>Aktifkan JavaScript untuk membuka formulir latihan.</noscript>
+<section id="record" hidden><h2>Catatan sesi</h2><dl id="details"></dl></section>
+<form id="form" hidden><div id="fields"></div><button class="primary" id="submit"></button></form>
+<section id="share" hidden><h2 id="who"></h2><p>Salin tautan terbaru dan kirim melalui aplikasi pesan Anda. Tautan sebelumnya tetap memuat tahap lama.</p><label for="url">Tautan sesi</label><input id="url" readonly><div class="actions"><button id="copy">Salin tautan</button><a id="open">Buka tahap berikutnya →</a></div></section>
+<div class="actions"><button id="save" hidden>Simpan di perangkat ini</button><button id="print" hidden>Cetak ringkasan</button></div><p id="status" role="status"></p>
+<p class="note">Peserta dan mentor bertukar salinan catatan melalui tautan. Siapa pun yang memegang tautan dapat membaca atau mengubah salinannya. Gunakan contoh latihan tanpa data pribadi.</p></article></main></body></html>
