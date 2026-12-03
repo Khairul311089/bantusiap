@@ -1,6 +1,20 @@
 "use strict";
 
 const search = document.getElementById("search");
+document.getElementById("join").onsubmit = event => {
+  event.preventDefault();
+  const field = document.getElementById("invite");
+  try {
+    const link = new URL(field.value.trim());
+    if (link.origin !== location.origin || link.pathname !== "/latihan.html" || !link.hash || link.username || link.password) {
+      throw new Error();
+    }
+    location.assign("/latihan.html" + link.hash);
+  } catch {
+    document.getElementById("join-status").textContent = "Tempel tautan sesi lengkap dari BantuSiap, termasuk bagian setelah tanda #.";
+    field.focus();
+  }
+};
 const cards = Array.from(document.querySelectorAll("#choices .card"));
 search.oninput = () => {
   const query = search.value.trim().toLocaleLowerCase("id");

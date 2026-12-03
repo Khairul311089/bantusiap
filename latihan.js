@@ -22,6 +22,20 @@ const stages = [
   ["Latihan selesai", "Ringkasan ini dapat dikirim kepada peserta, disimpan di perangkat, atau dicetak.", [], ""]
 ];
 const destination = ["", "Undangan untuk mentor", "Usulan untuk peserta", "Kesepakatan siap dibagikan", "Hasil praktik untuk mentor", "Ringkasan untuk peserta"];
+const handoff = ["", "Kirim undangan ini kepada mentor pilihan Anda. Ia dapat membaca target Anda dan mengusulkan latihan.",
+  "Kirim usulan kepada peserta agar ia dapat membaca dan menyepakatinya.",
+  "Peserta dapat membuka tautan ini setelah berlatih untuk mencatat hasil. Mentor dapat membacanya untuk melihat kesepakatan atau masukan terakhir.",
+  "Kirim hasil praktik kepada mentor agar ia dapat memberi umpan balik.",
+  "Kirim ringkasan kepada peserta. Kedua pihak dapat menyimpan atau mencetak salinannya."];
+const examples = {
+  goal: "Saya ingin mampu menjelaskan pecahan kepada siswa SMP.",
+  start: "Saya sudah mencoba dengan gambar, tetapi masih kesulitan menjelaskan penyebut.",
+  advice: "Latih penjelasan selama lima menit dan minta pendengar memberi satu contoh.",
+  schedule: "Sabtu pukul 10.00 WIB selama 20 menit, melalui telepon.",
+  agreed: "Saya setuju dengan waktunya dan akan menyiapkan dua contoh.",
+  practice: "Peserta dapat menjelaskan kembali contoh pertama. Pada contoh kedua ia masih memerlukan bantuan.",
+  review: "Gambar yang Anda gunakan mudah dipahami. Beri jeda setelah setiap pertanyaan."
+};
 function stageOf(data) {
   if (!data.has("goal")) return 0;
   if (!data.has("advice")) return 1;
@@ -33,7 +47,9 @@ function check(data) {
   if (!data.size) return true;
   if (!data.has("goal") || !data.has("start")) return false;
   for (const [key, val] of data) {
+    if (data.getAll(key).length !== 1) return false;
     if (key === "sid") { if (!/^[a-f0-9-]{36}$/i.test(val)) return false; continue; }
+    if (key === "v") { if (!data.has("sid") || !/^[1-9]\d{0,8}$/.test(val)) return false; continue; }
     if (!Object.hasOwn(limits,key) || !val.trim() || val.length > limits[key] || data.getAll(key).length !== 1) return false;
   }
   return (!data.has("schedule") || data.has("advice")) && (!data.has("agreed") || data.has("advice")) &&
@@ -58,14 +74,49 @@ function makeLink(data) {
 }
 let current = new URLSearchParams(values);
 let stage = stageOf(current);
+function version(data) {
+  return Number(data.get("v")) || stageOf(data);
+}
+function newerSaved(data) {
+  if (!data.has("sid")) return null;
+  const entries = JSON.parse(localStorage.getItem("bs-sessions") || "[]");
+  for (const item of entries) {
+    if (item.id !== data.get("sid")) continue;
+    const url = new URL(item.href);
+    if (url.origin !== location.origin || url.pathname !== "/latihan.html") continue;
+    const saved = new URLSearchParams(url.hash.slice(1));
+    if (saved.get("sid") === data.get("sid") && check(saved) && version(saved) > version(data)) return url.href;
+  }
+  return null;
+}
+function showNewer(data) {
+  const href = newerSaved(data);
+  if (!href) return false;
+  el("newer").hidden = false;
+  el("resume").href = href;
+  el("save").hidden = true;
+  el("form").hidden = true;
+  el("status").textContent = "Anda membuka salinan lama. Lanjutkan dari catatan yang lebih baru.";
+  return true;
+}
+function sharing(data) {
+  const upcoming = stageOf(data);
+  el("who").textContent = destination[upcoming];
+  el("handoff").textContent = handoff[upcoming];
+  el("url").value = makeLink(data);
+  el("open").href = el("url").value;
+  el("open").textContent = ["", "Lihat undangan mentor", "Lihat usulan untuk peserta", "Catat hasil praktik", "Lihat hasil untuk mentor", "Lihat ringkasan"][upcoming];
+  el("send").hidden = typeof navigator.share !== "function";
+  el("share").hidden = false;
+}
 function next(data) {
   current = data;
   const upcoming = stageOf(data);
-  el("who").textContent = destination[upcoming];
-  el("url").value = makeLink(data);
-  el("open").href = el("url").value;
-  el("open").textContent = upcoming === 5 ? "Buka ringkasan →" : "Buka tahap berikutnya →";
-  el("share").hidden = false;
+  sharing(data);
+  // The sender can reload the handoff; recipients get the participant view from the shared URL.
+  const receipt = new URL(el("url").value);
+  receipt.searchParams.set("kirim", "1");
+  history.replaceState(null, "", receipt.href);
   el("form").hidden = true;
   el("save").hidden = false;
   el("print").hidden = upcoming !== 5;
@@ -86,11 +137,18 @@ function render() {
   el("steps").children[Math.min(stage,4)].setAttribute("aria-current","step");
   record(current);
   el("save").hidden = stage === 0; el("print").hidden = stage !== 5;
+  try { if (showNewer(current)) return; } catch { /* Storage is optional. */ }
+  if (!liveMode && stage > 0 && new URLSearchParams(location.search).get("kirim") === "1") {
+    next(current);
+    return;
+  }
+  if (!liveMode && stage === 5) { sharing(current); el("open").hidden = true; }
   if (!fields.length) return;
   for (const key of fields) {
     const label = document.createElement("label"), field = document.createElement("textarea");
     label.htmlFor = key; label.textContent = names[key];
     field.id = key; field.name = key; field.required = true; field.maxLength = limits[key]; field.rows = key === "schedule" ? 2 : 3;
+    field.placeholder = "Contoh: " + examples[key];
     if (key === "goal") field.value = presets[new URLSearchParams(location.search).get("tema")] || "";
     el("fields").append(label,field);
   }
@@ -107,6 +165,7 @@ el("form").onsubmit = e => {
   e.preventDefault();
   const data = new URLSearchParams(values);
   if (!data.has("sid")) data.set("sid",crypto.randomUUID());
+  data.set("v",String(version(values) + 1));
   for (const key of stages[stage][2]) {
     const field = el(key), value = field.value.trim();
     if (!value) { field.setCustomValidity("Isi bagian ini terlebih dahulu."); field.reportValidity(); return; }
@@ -115,15 +174,24 @@ el("form").onsubmit = e => {
   if (el("repeat")?.checked) {
     data.set("revision",data.get("review")); data.delete("practice"); data.delete("review");
   }
+  try { if (showNewer(values)) return; } catch { /* Storage is optional. */ }
   next(data);
 };
 el("form").oninput = e => e.target.setCustomValidity("");
+el("send").onclick = async () => {
+  try {
+    await navigator.share({title:"BantuSiap · " + el("who").textContent, url:el("url").value});
+  } catch (error) {
+    if (error.name !== "AbortError") el("status").textContent = "Pilih Salin tautan lalu kirim melalui aplikasi pesan Anda.";
+  }
+};
 el("copy").onclick = async () => {
   try { await navigator.clipboard.writeText(el("url").value); el("status").textContent = "Tautan tersalin."; }
   catch { el("url").select(); el("status").textContent = "Salin teks yang dipilih."; }
 };
 el("save").onclick = () => {
   try {
+    if (showNewer(current)) return;
     if (!current.has("sid")) current.set("sid",crypto.randomUUID());
     const list = JSON.parse(localStorage.getItem("bs-sessions") || "[]");
     const entry = {id:current.get("sid"), title:current.get("goal"), phase:stages[stageOf(current)][0], href:makeLink(current)};
@@ -133,4 +201,5 @@ el("save").onclick = () => {
 };
 el("print").onclick = () => window.print();
 window.addEventListener("hashchange", () => location.reload());
-render();
+const liveMode = values.has("room") || (!values.size && new URLSearchParams(location.search).get("mode") === "bersama");
+if (!liveMode) render();

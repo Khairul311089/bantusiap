@@ -12,7 +12,8 @@
   <section class="cover">
     <div><p class="kicker">Ruang pendampingan</p><h1>Berlatih hari ini,<br>siap membantu.</h1>
     <p>Pilih keterampilan yang ingin Anda kuasai. Ajak seseorang yang berpengalaman untuk mendampingi, lalu tinjau hasil latihan bersama.</p>
-    <a class="primary" href="/latihan.html">Buat rencana latihan →</a></div>
+    <div class="actions"><a class="primary" href="/latihan.html?mode=bersama">Mulai sesi bersama →</a><a href="#undangan">Saya menerima undangan</a></div>
+    <p>Peserta dan mentor dapat membuka sesi yang sama dari perangkat masing-masing. Untuk latihan lewat salinan pribadi, pilih contoh di bawah.</p></div>
     <img src="/brand/hero-student-v2.webp" alt="Dua orang belajar menggunakan komputer bersama" width="600" height="375">
   </section>
   <section id="pilihan"><div class="section-head"><div><p class="kicker">Mulai dari kebutuhan Anda</p><h2>Pilih latihan pertama</h2></div>
@@ -23,7 +24,9 @@
     <a href="/latihan.html?tema=usaha" class="card"><small>Usaha sehari-hari</small><h3>Melayani pesanan pertama</h3><p>Belajar mencatat pesanan, menghitung total, dan mengonfirmasi kembali.</p><b>Gunakan rencana →</b></a>
   </div><p hidden id="empty" role="status">Judul belum ditemukan. Anda juga bisa <a href="/latihan.html">membuat rencana sendiri</a>.</p></section>
   <section class="split" id="riwayat"><div><p class="kicker">Perangkat ini</p><h2>Riwayat saya</h2><p>Rencana yang Anda pilih untuk disimpan akan muncul di sini.</p></div><div id="saved"><p>Belum ada latihan tersimpan.</p></div></section>
-  <section class="split"><div><p class="kicker">Untuk pendamping</p><h2>Menerima undangan?</h2></div><p>Buka tautan yang dikirim peserta. Baca targetnya, usulkan latihan dan waktu, lalu kirim balasannya. Setelah peserta mencoba latihan, Anda dapat memberi masukan atau mengajak berlatih kembali.</p></section>
+  <section class="split" id="undangan"><div><p class="kicker">Untuk peserta dan mentor</p><h2>Buka undangan atau balasan</h2><p>Gunakan tautan terbaru dari rekan latihan Anda. Peserta dan mentor dapat mengikuti sesi ini tanpa membuat akun.</p></div>
+    <form id="join"><label for="invite">Tautan BantuSiap dari pesan Anda</label><input type="url" id="invite" required placeholder="https://bantusiap.vercel.app/latihan.html#…" autocomplete="off"><div class="actions"><button type="submit">Buka sesi</button></div><p id="join-status" role="status"></p></form>
+  </section>
 </main>
 <footer class="wrap"><strong>CV Simpun Project Academy · Banda Aceh</strong><p>BantuSiap → <a href="https://bantudekat.vercel.app/">BantuDekat</a> → BantuTumbuh → BantuWarga</p></footer>
 </body></html>

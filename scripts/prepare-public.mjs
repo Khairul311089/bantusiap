@@ -2,7 +2,7 @@ import { copyFile, mkdir } from "node:fs/promises";
 import sharp from "sharp";
 
 await mkdir("public/pwa", {recursive: true});
-for (const file of ["latihan.html","latihan.js","beranda.js","ruang.css"]) {
+for (const file of ["latihan.html","latihan.js","beranda.js","bersama.js","ruang.css"]) {
   await copyFile(file, "public/" + file);
 }
 await copyFile("index.html","public/ruang.html");

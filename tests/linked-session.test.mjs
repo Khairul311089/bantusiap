@@ -24,13 +24,14 @@ function visit(href, saved = new Map()) {
   for (const [,id] of html.matchAll(/ id="([^"]+)"/g)) dom.set(id, element());
   dom.get('steps').children = Array.from({length:5},element);
   const get = id => dom.get(id);
+  const location = new URL(href,origin);
   runInNewContext(script,{
     document:{ getElementById:get, createElement:element },
-    location:new URL(href,origin), window:{addEventListener(){}},
+    location, history:{replaceState(_state,_title,href){location.href=href;}}, navigator:{}, window:{addEventListener(){}},
     crypto:webcrypto, URL, URLSearchParams,
     localStorage:{ getItem:key=>saved.get(key),setItem:(key,value)=>saved.set(key,value) }
   });
-  return {get, submit(fields) {
+  return {get, location, submit(fields) {
     for (const [key,value] of Object.entries(fields)) get(key).value = value;
     get('form').onsubmit({preventDefault(){}});
     return get('url').value;
@@ -58,4 +59,26 @@ test('peserta dan mentor dapat merevisi praktik, menutup sesi, lalu menyimpan ri
 test('tautan lama tetap dapat dilanjutkan dan catatan tak lengkap ditolak',()=>{
   assert.equal(visit('/latihan.html#goal=Tentor&start=Pemula&advice=Simulasi').get('heading').textContent,'Sepakati rencana');
   assert.equal(visit('/latihan.html#review=Selesai').get('heading').textContent,'Tautan latihan belum lengkap');
+});
+
+test('setelah dimuat ulang pengirim masih dapat membagikan undangan dan mentor mendapat formulir',()=>{
+  const sender = visit('/latihan.html');
+  const link = sender.submit({goal:'Memandu panggilan',start:'Sudah pernah mencoba'});
+  const receipt = visit(sender.location.href);
+  assert.equal(receipt.get('url').value,link);
+  assert.equal(receipt.get('form').hidden,true);
+  assert.equal(visit(link).get('form').hidden,false);
+});
+
+test('salinan lama tidak menggantikan kemajuan yang lebih baru di perangkat',()=>{
+  const saved = new Map();
+  const invitation = visit('/latihan.html').submit({goal:'Mengajar pecahan',start:'Belajar sendiri'});
+  const mentor = visit(invitation,saved);
+  const proposal = mentor.submit({advice:'Lipat satu kertas',schedule:'Sabtu pagi'});
+  mentor.get('save').onclick();
+  const stale = visit(invitation,saved);
+  assert.equal(stale.get('resume').href,proposal);
+  assert.equal(stale.get('form').hidden,true);
+  stale.get('save').onclick();
+  assert.equal(JSON.parse(saved.get('bs-sessions'))[0].href,proposal);
 });

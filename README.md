@@ -2,7 +2,9 @@
 
 BantuSiap adalah layanan pendampingan keterampilan CV Simpun Project Academy. Peserta memilih target, meminta usulan mentor, menyepakati latihan, mencatat praktik, lalu menerima umpan balik. Mentor dapat meminta praktik diulang.
 
-Versi publik memakai tautan berisi salinan catatan. Tautan lama tetap berlaku untuk tahap sebelumnya. Riwayat tersimpan di peramban setelah pengguna memilih Simpan. Catatan pada tautan dapat dibaca atau diubah oleh pemegangnya, sehingga gunakan hanya untuk materi latihan tanpa informasi pribadi. Tautan dua tahap dari versi sebelumnya tetap dapat dibuka.
+Beranda menyediakan sesi bersama melalui Supabase dan latihan lewat salinan tautan. Pada sesi bersama, peserta dan mentor memegang tautan peran masing-masing untuk membaca catatan yang sama dari perangkat berbeda. Perlakukan tautan sebagai akses pribadi. Setiap pembaruan diperiksa berdasarkan peran, tahap, dan versi di database. Sesi dapat diakses selama 60 hari, dan catatan kedaluwarsa dibersihkan saat sesi baru dibuat. Simpan tautan sebelum menutup sesi. Untuk instalasi baru, terapkan SQL di `supabase/mentoring-room.sql` dan isi `SUPABASE_URL` serta `SUPABASE_PUBLISHABLE_KEY` di server. Mode ini terpisah dari login Google.
+
+Pada mode salinan, tautan lama tetap berlaku untuk tahap sebelumnya. Riwayat tersimpan di peramban setelah pengguna memilih Simpan. Catatan pada tautan dapat dibaca atau diubah oleh pemegangnya, sehingga gunakan hanya untuk materi latihan tanpa informasi pribadi. Tautan dua tahap dari versi sebelumnya tetap dapat dibuka.
 
 ## Menjalankan lokal
 

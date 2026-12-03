@@ -74,7 +74,7 @@ dd { margin: .15rem 0 .9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
   nav { gap: .65rem; font-size: .86rem; }
 }
 @media print {
-  .mast, aside, .actions, form, #share, .note, #status { display: none; }
+  .mast, aside, .actions, form, #share, #live-tools, #newer, .note, #status { display: none; }
   .desk { display: block; width: 100%; }
   .desk article { border: 0; }
 }
